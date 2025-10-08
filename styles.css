@@ -149,7 +149,7 @@ body {
     }
 
     .form-copy h1 {
-        font-size: 24px;
+        font-size: 18px;
         text-align: left;
         line-height: 1.2;
         font-weight: 700;
@@ -157,13 +157,28 @@ body {
 
     .subtitle {
         text-align: left;
-        font-size: 16px;
+        font-size: 14px;
         color: var(--neutral-500);
     }
 
     form {
-        gap: 20px;
+        gap: 16px;
         align-items: stretch;
+    }
+
+    /* Upload area more compact on mobile */
+    .upload {
+        padding: 16px;
+        gap: 4px;
+    }
+
+    /* Field spacing more compact on mobile */
+    .field {
+        gap: 6px;
+    }
+
+    .field-group {
+        gap: 6px;
     }
 
     /* Adjust form width for mobile - following 375px design */
@@ -174,10 +189,58 @@ body {
         max-width: 100%;
     }
 
-    /* Label font size as per style guide */
+    /* Label font size - smaller for mobile */
     label {
-        font-size: 20px;
+        font-size: 16px;
         font-weight: 700;
+    }
+
+    /* Upload title smaller on mobile */
+    .upload-title {
+        font-size: 14px;
+    }
+
+    /* Upload help text smaller on mobile */
+    .upload-help {
+        font-size: 11px;
+    }
+
+    /* Button text smaller on mobile */
+    .btn {
+        font-size: 14px;
+        padding: 12px 24px;
+    }
+
+    /* Input text smaller on mobile */
+    input[type="text"],
+    input[type="email"] {
+        font-size: 14px;
+        padding: 12px 10px;
+    }
+
+    /* Error text smaller on mobile */
+    .error {
+        font-size: 12px;
+    }
+
+    /* Icons smaller on mobile */
+    .upload-icon {
+        width: 20px;
+        height: 20px;
+    }
+
+    .info-icon {
+        width: 14px;
+        height: 14px;
+    }
+
+    .icon-container {
+        width: 32px;
+        height: 32px;
+    }
+
+    .logo {
+        height: 24px;
     }
 
     /* Adjust ticket size for mobile */
