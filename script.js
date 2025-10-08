@@ -54,6 +54,7 @@ function updateAvatarPreview(file) {
     avatarImg.src = reader.result;
     avatarPreviewWrap.hidden = false;
     avatarDrop.classList.remove('is-error');
+    avatarDrop.classList.add('has-image');
   };
   reader.readAsDataURL(file);
 }
@@ -62,6 +63,7 @@ function resetAvatar() {
   avatarInput.value = '';
   avatarPreviewWrap.hidden = true;
   avatarImg.removeAttribute('src');
+  avatarDrop.classList.remove('has-image');
 }
 
 // Drag & drop events

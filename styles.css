@@ -57,6 +57,9 @@
 html,
 body {
     height: 100%;
+    margin: 0;
+    overflow: hidden;
+    overflow-y: auto;
 }
 
 body {
@@ -81,30 +84,125 @@ body {
     margin: -1px;
 }
 
-.site-header {
-    text-align: center;
-}
+
 
 .site-header {
+    text-align: center;
     padding: 24px 16px;
+    height: 80px;
 }
 
 .logo {
-    height: 32px;
+    height: 28px;
 }
 
+/* Base container styles */
 .container {
-    max-width: 1100px;
+    max-width: 1440px;
+    width: 100%;
     margin: 0 auto;
     padding: 24px 16px 56px;
     display: grid;
-    gap: 32px;
+    gap: 20px;
+
+}
+
+/* Responsive adjustments */
+@media (max-width: 1440px) {
+    .container {
+        padding: 24px 32px 56px;
+    }
+}
+
+/* Mobile: 375px */
+@media (max-width: 375px) {
+    body {
+        background:
+            url('./assets/images/pattern-lines.svg') repeat-x top center,
+            var(--neutral-900) url('./assets/images/background-mobile.png') no-repeat top center/cover;
+    }
+
+    .container {
+        padding: 16px 16px 32px;
+        gap: 24px;
+    }
+
+    .site-header {
+        padding: 16px;
+        height: 64px;
+    }
+
+    /* Adjust container height for smaller header on mobile */
+    .container {
+        height: calc(100vh - 64px);
+    }
+
+    .form-copy h1 {
+        font-size: 24px;
+        text-align: left;
+        line-height: 1.2;
+    }
+
+    .subtitle {
+        text-align: left;
+        font-size: 16px;
+    }
+
+    form {
+        gap: 20px;
+        align-items: stretch;
+    }
+
+    /* Adjust form width for mobile */
+    .field,
+    .field-group,
+    .upload,
+    form>.btn-primary {
+        max-width: 100%;
+    }
+
+    /* Adjust ticket size for mobile */
+    .ticket {
+        width: 100%;
+        grid-template-columns: 1fr;
+    }
+
+    .ticket-right {
+        border-left: none;
+        justify-items: start;
+        background-position: top right;
+    }
+
+    .ticket-title {
+        font-size: 18px;
+    }
+
+    .ticket-meta {
+        font-size: 14px;
+    }
+
+    /* Adjust decorative elements for mobile */
+    .form-section::before {
+        top: 220px;
+        right: -160px;
+        width: 320px;
+        height: 320px;
+    }
+
+    .form-section::after {
+        left: -200px;
+        bottom: -40px;
+        width: 520px;
+        height: 280px;
+        background-image: url('./assets/images/pattern-squiggly-line-bottom-mobile-tablet.svg');
+    }
 }
 
 /* Decorative inner designs (circles and orange lines) */
 .form-section::before,
-.form-section::after, 
-.form-section .squiggly-top {
+.form-section::after,
+.form-section .squiggly-top,
+.form-section .additional-circle {
     content: '';
     position: absolute;
     pointer-events: none;
@@ -113,52 +211,61 @@ body {
 
 /* Right-side concentric circle outline */
 .form-section::before {
-    top: 348px;
-    right: -40px;
-    width: 414px;
-    height: 200px;
+    top: 300px;
+    right: 240px;
+    width: 390px;
+    height: 180px;
     background: url('./assets/images/pattern-circle.svg') no-repeat center/contain;
     filter: brightness(1.1) saturate(0.8);
 }
 
+/* Additional circle */
+.form-section .additional-circle {
+    top: -170px;
+    left: -150px;
+    width: 390px;
+    height: 180px;
+    background: url('./assets/images/pattern-circle.svg') no-repeat center/contain;
+    filter: brightness(1.1) saturate(0.8);
+    transform: rotate(45deg);
+}
+
 /* Bottom-left orange swooshes */
 .form-section::after {
-    left: -160px;
-    bottom: -60px;
-    width: 560px;
-    height: 360px;
+    left: -100px;
+    bottom: -50px;
+    width: 900px;
+    height: 500px;
     background: url('./assets/images/pattern-squiggly-line-bottom-desktop.svg') no-repeat center/contain;
 }
 
 .form-section .squiggly-top {
-    top: -95px;
-    right: -235px;
-    width: 360px;
-    height: 200px;
+    top: -100px;
+    right: 20px;
+    width: 400px;
+    height: 250px;
     background: url('./assets/images/pattern-squiggly-line-top.svg') no-repeat center/contain;
 }
 
 /* Form */
 .form-section {
-    background: rgba(255, 255, 255, 0.04) url('./assets/images/pattern-lines.svg') no-repeat top right;
-    border: 1px solid rgba(255, 255, 255, 0.08);
     border-radius: var(--radius-lg);
-    padding: 24px;
-    box-shadow: var(--shadow-1);
+    padding: 0px;
     position: relative;
 }
 
 .form-copy h1 {
     margin: 0 0 12px;
-    font-size: 56px;
+    font-size: 50px;
     line-height: 1.1;
     text-align: center;
 }
 
 .subtitle {
-    color: var(--neutral-300);
+    color: var(--neutral-500);
     margin: 0 0 28px;
     text-align: center;
+    font-size: 20px;
 }
 
 /* Accent gradient text (for first name) */
@@ -176,18 +283,50 @@ form {
 }
 
 /* Center primary action to match desktop mock */
-form>.btn-primary {
+form.btn-primary {
     justify-self: center;
     width: 100%;
-    max-width: 560px;
+    max-width: 380px;
     padding: 14px 24px;
+}
+
+.icon-container {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--neutral-700);
+    border-radius: 8px;
+}
+
+.upload-icon {
+    width: 24px;
+    height: 24px;
+}
+
+.info-icon {
+    width: 16px;
+    height: 16px;
+    vertical-align: middle;
+    margin-right: 6px;
+}
+
+.upload-help {
+    display: flex;
+    align-items: center;
+    gap: 1px;
+    font-size: 11px;
+    max-width: 377px;
+    margin-top: 8px;
+    margin-bottom: 0px;
 }
 
 .field {
     display: grid;
     gap: 8px;
     width: 100%;
-    max-width: 560px;
+    max-width: 380px;
 }
 
 /* Accent color variant for fields */
@@ -208,7 +347,7 @@ form>.btn-primary {
 
 label {
     font-weight: 700;
-    font-size: 20px;
+    font-size: 17px;
     color: var(--neutral-300);
 }
 
@@ -260,16 +399,16 @@ input:focus {
     padding: 0;
     margin: 0;
     display: grid;
-    gap: 8px;
+    gap: 0px;
     width: 100%;
-    max-width: 560px;
+    max-width: 380px;
     justify-self: center;
 }
 
 .group-legend {
     font-weight: 700;
     color: var(--neutral-300);
-    margin-bottom: 4px;
+    margin-bottom: 8px;
 }
 
 .upload {
@@ -300,7 +439,7 @@ input:focus {
 .upload-title {
     margin: 0;
     font-weight: 700;
-    color: var(--neutral-300);
+    color: var(--neutral-500);
 }
 
 /* In-zone thumbnail preview */
@@ -332,6 +471,12 @@ input:focus {
     font-size: 12px;
 }
 
+/* Hide upload elements when image is present */
+.upload.has-image .icon-container,
+.upload.has-image .upload-title {
+    display: none;
+}
+
 /* Error state styles to match design */
 .upload.is-error {
     border-color: rgba(255, 129, 119, 0.8);
@@ -346,7 +491,7 @@ input:focus {
     color: var(--neutral-500);
     font-size: 13px;
     width: 100%;
-    max-width: 560px;
+    max-width: 380px;
     margin-left: auto;
     margin-right: auto;
 }
@@ -374,14 +519,14 @@ input:focus {
 .btn {
     border: none;
     border-radius: var(--radius-md);
-    padding: 12px 16px;
+    padding: 14px 126px;
     font-weight: 700;
     cursor: pointer;
 }
 
 .btn-primary {
     background: var(--orange-500);
-    color: var(--neutral-0);
+    color: var(--neutral-900);
 }
 
 .btn-primary:hover,
@@ -393,6 +538,7 @@ input:focus {
     background: transparent;
     color: var(--neutral-300);
     border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 12px;
 }
 
 .btn-secondary:hover,
@@ -400,6 +546,19 @@ input:focus {
     border-color: var(--neutral-0);
     color: var(--neutral-0);
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /* Ticket */
 .ticket-section {
@@ -432,7 +591,7 @@ input:focus {
 
 /* Decorative inner designs on the ticket page */
 .ticket-section.decor::before,
-.ticket-section.decor::after, 
+.ticket-section.decor::after,
 .ticket-section.decor .squiggly-top {
     content: '';
     position: absolute;
@@ -674,102 +833,189 @@ input:focus {
     display: grid;
 }
 
-/* Responsive */
-@media (max-width: 900px) {
-    .container {
-        max-width: 720px;
-    }
-
-    .ticket {
-        grid-template-columns: 1fr;
-    }
-
-    .ticket-right {
-        justify-items: start;
-    }
-}
-
-/* Tablet */
+/* Mobile-first responsive rules to preserve desktop layout on mobile */
 @media (max-width: 768px) {
-    .container {
-        padding: 20px 12px 40px;
+
+    /* Preserve desktop layout on mobile - no repositioning */
+    .form-section::before,
+    .form-section::after,
+    .form-section .squiggly-top,
+    .form-section .additional-circle {
+        position: absolute;
+        pointer-events: none;
+        opacity: 0.6;
     }
 
-    .form-copy h1 {
-        font-size: 26px;
-        text-align: center;
+    .form-section::before {
+        top: 300px;
+        right: 240px;
+        width: 390px;
+        height: 180px;
+        background: url('./assets/images/pattern-circle.svg') no-repeat center/contain;
+        filter: brightness(1.1) saturate(0.8);
     }
 
-    .subtitle {
-        text-align: center;
+    .form-section::after {
+        left: -100px;
+        bottom: -50px;
+        width: 900px;
+        height: 500px;
+        background: url('./assets/images/pattern-squiggly-line-bottom-desktop.svg') no-repeat center/contain;
+    }
+
+    .form-section .squiggly-top {
+        top: -100px;
+        right: 20px;
+        width: 400px;
+        height: 250px;
+        background: url('./assets/images/pattern-squiggly-line-top.svg') no-repeat center/contain;
+    }
+
+    .form-section .additional-circle {
+        top: -170px;
+        left: -150px;
+        width: 390px;
+        height: 180px;
+        background: url('./assets/images/pattern-circle.svg') no-repeat center/contain;
+        filter: brightness(1.1) saturate(0.8);
+        transform: rotate(45deg);
+    }
+
+    /* Ensure form elements stay in place */
+    .form-section {
+        position: relative;
+    }
+
+    /* Ticket page mobile-friendly */
+    .ticket-section.decor {
+        padding-top: 20px;
+        padding-bottom: 20px;
     }
 
     .ticket-copy h2 {
         font-size: 24px;
+        line-height: 1.2;
+    }
+
+    .ticket-copy p {
+        font-size: 16px;
     }
 
     .ticket {
-        grid-template-columns: 1fr 140px;
+        width: 100%;
+        max-width: 500px;
+    }
+
+    .ticket-left {
+        padding: 20px 20px 16px 20px;
     }
 
     .ticket-right {
-        margin: 8px 0;
+        padding: 16px 16px 16px 20px;
+    }
+
+    .ticket-title {
+        font-size: 20px;
+    }
+
+    .ticket-meta {
+        font-size: 11px;
     }
 
     .ticket-user-name {
         font-size: 16px;
     }
 
+    .ticket-user-handle {
+        font-size: 12px;
+    }
+
     .ticket-avatar {
         width: 56px;
         height: 56px;
     }
-}
 
-@media (max-width: 600px) {
-    body {
-        background:
-            url('./assets/images/pattern-lines.svg') repeat-x top center,
-            var(--neutral-900) url('./assets/images/background-mobile.png') no-repeat top center/cover;
+    .ticket-number {
+        font-size: 12px;
     }
 
-    /* Adjust decorative elements for small screens */
+    /* Maintain decorative element positions for ticket page */
+    .ticket-section.decor::before {
+        top: 180px;
+        right: 40px;
+        width: 200px;
+        height: 250px;
+    }
+
+    .ticket-section.decor::after {
+        left: -25px;
+        bottom: -100px;
+        width: 450px;
+        height: 300px;
+    }
+
+    .ticket-section .squiggly-top {
+        top: -60px;
+        right: -180px;
+        width: 300px;
+        height: 160px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    /* Mobile-friendly decorative elements - same position, smaller size */
     .form-section::before {
-        top: 220px;
-        right: -160px;
-        width: 320px;
-        height: 320px;
+        top: 300px;
+        right: 240px;
+        width: 280px;
+        height: 130px;
     }
 
     .form-section::after {
-        left: -200px;
-        bottom: -40px;
-        width: 520px;
-        height: 280px;
-        background-image: url('./assets/images/pattern-squiggly-line-bottom-mobile-tablet.svg');
+        left: -100px;
+        bottom: -50px;
+        width: 650px;
+        height: 360px;
     }
 
-    .form-copy h1 {
-        font-size: 24px;
+    .form-section .squiggly-top {
+        top: -100px;
+        right: 20px;
+        width: 290px;
+        height: 180px;
     }
 
-    /* Mobile ticket layout */
+    .form-section .additional-circle {
+        top: -170px;
+        left: -150px;
+        width: 280px;
+        height: 130px;
+    }
+
+    .ticket-section.decor {
+        padding-top: 16px;
+        padding-bottom: 16px;
+    }
+
+    .ticket-copy h2 {
+        font-size: 20px;
+    }
+
+    .ticket-copy p {
+        font-size: 14px;
+    }
+
     .ticket {
-        grid-template-columns: 1fr;
+        max-width: 400px;
     }
 
-    .ticket::before,
-    .ticket::after {
-        width: 18px;
-        height: 18px;
-        top: -9px;
-        bottom: -9px;
+    .ticket-left {
+        padding: 16px 16px 12px 16px;
     }
 
     .ticket-right {
-        border-left: none;
-        justify-items: start;
-        background-position: top right;
+        padding: 12px 12px 12px 16px;
     }
 
     .ticket-title {
@@ -777,24 +1023,149 @@ input:focus {
     }
 
     .ticket-meta {
+        font-size: 10px;
+    }
+
+    .ticket-user-name {
         font-size: 14px;
+    }
+
+    .ticket-user-handle {
+        font-size: 11px;
+    }
+
+    .ticket-avatar {
+        width: 48px;
+        height: 48px;
+    }
+
+    .ticket-number {
+        font-size: 11px;
+    }
+
+    /* Scale decorative elements for smaller screens */
+    .ticket-section.decor::before {
+        top: 160px;
+        right: 30px;
+        width: 160px;
+        height: 200px;
+    }
+
+    .ticket-section.decor::after {
+        left: -20px;
+        bottom: -80px;
+        width: 360px;
+        height: 240px;
+    }
+
+    .ticket-section .squiggly-top {
+        top: -50px;
+        right: -140px;
+        width: 240px;
+        height: 130px;
     }
 }
 
-@media (max-width: 400px) {
-    .ticket {
-        border-radius: 12px;
+@media (max-width: 375px) {
+
+    /* Mobile-friendly decorative elements - same position, smaller size */
+    .form-section::before {
+        top: 300px;
+        right: 240px;
+        width: 250px;
+        height: 120px;
+    }
+
+    .form-section::after {
+        left: -100px;
+        bottom: -50px;
+        width: 550px;
+        height: 300px;
+    }
+
+    .form-section .squiggly-top {
+        top: -100px;
+        right: 20px;
+        width: 250px;
+        height: 160px;
+    }
+
+    .form-section .additional-circle {
+        top: -170px;
+        left: -150px;
+        width: 250px;
+        height: 120px;
+    }
+
+    .ticket-section.decor {
+        padding-top: 12px;
+        padding-bottom: 12px;
     }
 
     .ticket-copy h2 {
-        font-size: 22px;
+        font-size: 18px;
     }
 
-    .success-brand-text {
-        font-size: 14px;
+    .ticket-copy p {
+        font-size: 12px;
     }
 
-    .btn {
-        width: 100%;
+    .ticket {
+        max-width: 350px;
+    }
+
+    .ticket-left {
+        padding: 14px 14px 10px 14px;
+    }
+
+    .ticket-right {
+        padding: 10px 10px 10px 14px;
+    }
+
+    .ticket-title {
+        font-size: 16px;
+    }
+
+    .ticket-meta {
+        font-size: 9px;
+    }
+
+    .ticket-user-name {
+        font-size: 13px;
+    }
+
+    .ticket-user-handle {
+        font-size: 10px;
+    }
+
+    .ticket-avatar {
+        width: 44px;
+        height: 44px;
+    }
+
+    .ticket-number {
+        font-size: 10px;
+    }
+
+    /* Further scale decorative elements for very small screens */
+    .ticket-section.decor::before {
+        top: 140px;
+        right: 20px;
+        width: 140px;
+        height: 180px;
+    }
+
+    .ticket-section.decor::after {
+        left: -15px;
+        bottom: -70px;
+        width: 320px;
+        height: 210px;
+    }
+
+    .ticket-section .squiggly-top {
+        top: -40px;
+        right: -110px;
+        width: 200px;
+        height: 110px;
     }
 }
