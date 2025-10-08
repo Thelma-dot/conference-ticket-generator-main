@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png">
+    <title>Ticket | Coding Conf</title>
+    <link rel="stylesheet" href="./styles.css">
+</head>
+
+<body>
+    <header class="site-header is-visible">
+        <img class="logo" src="./assets/images/logo-full.svg" alt="Coding Conf">
+    </header>
+
+    <main class="container">
+        <section class="ticket-section decor" aria-live="polite" aria-labelledby="ticket-heading">
+            <div class="squiggly-top"></div>
+            <div class="ticket-copy">
+
+                <h2 id="ticket-heading">Congrats, <span class="accent" id="ticket-first-name"></span> <span
+                        id="ticket-last-name"></span>!<br> Your ticket is ready.</h2>
+                <p>We've emailed your ticket to <br> <a id="ticket-email" href="#"></a> and will send updates in <br>
+                    the run up
+                    to the event.</p>
+            </div>
+
+            <figure class="ticket" role="img" aria-label="Conference ticket preview">
+                <img class="ticket-img" src="./assets/images/pattern-ticket.svg" alt="">
+                <figcaption class="ticket-overlay">
+                    <div class="ticket-left">
+                        <div class="ticket-brand">
+                            <img class="ticket-logo" src="./assets/images/logo-mark.svg" alt="Coding Conf logo">
+                            <div class="ticket-brand-text">
+                                <p class="ticket-title">Coding Conf</p>
+                                <p class="ticket-meta">Jan 31, 2025 / Austin, TX</p>
+                            </div>
+                        </div>
+                        <div class="ticket-user">
+                            <img id="ticket-avatar" class="ticket-avatar" alt="Ticket avatar">
+                            <div class="ticket-user-meta">
+                                <p class="ticket-user-name" id="ticket-user-name"></p>
+                                <p class="ticket-user-handle">
+                                    <img class="ticket-github-icon" src="./assets/images/icon-github.svg" alt=""
+                                        aria-hidden="true">
+                                    <span id="ticket-user-handle"></span>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="ticket-right">
+                        <span class="ticket-number" aria-hidden="true">#01609</span>
+                    </div>
+                </figcaption>
+            </figure>
+        </section>
+    </main>
+
+    <script src="./ticket.js" defer></script>
+</body>
+
+</html>

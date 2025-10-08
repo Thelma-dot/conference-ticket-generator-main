@@ -1,0 +1,800 @@
+/* Fonts */
+@font-face {
+    font-family: 'Inconsolata';
+    src: url('./assets/fonts/static/Inconsolata-Regular.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Inconsolata';
+    src: url('./assets/fonts/static/Inconsolata-Medium.ttf') format('truetype');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Inconsolata';
+    src: url('./assets/fonts/static/Inconsolata-Bold.ttf') format('truetype');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Inconsolata';
+    src: url('./assets/fonts/static/Inconsolata-ExtraBold.ttf') format('truetype');
+    font-weight: 800;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* Design tokens from style-guide.md */
+:root {
+    --neutral-0: hsl(0, 0%, 100%);
+    --neutral-300: hsl(252, 6%, 83%);
+    --neutral-500: hsl(245, 15%, 58%);
+    --neutral-700: hsl(245, 19%, 35%);
+    --neutral-900: hsl(248, 70%, 10%);
+
+    --orange-500: hsl(7, 88%, 67%);
+    --orange-700: hsl(7, 71%, 60%);
+
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+
+    --shadow-1: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+/* Base */
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    height: 100%;
+}
+
+body {
+    margin: 0;
+    font-family: 'Inconsolata', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    color: var(--neutral-0);
+    /* Lines start from the very top, layered above the background image */
+    background:
+        url('./assets/images/pattern-lines.svg') repeat-x top center,
+        var(--neutral-900) url('./assets/images/background-desktop.png') no-repeat top center/cover;
+}
+
+.visually-hidden {
+    position: absolute !important;
+    height: 1px;
+    width: 1px;
+    overflow: hidden;
+    clip: rect(1px, 1px, 1px, 1px);
+    white-space: nowrap;
+    border: 0;
+    padding: 0;
+    margin: -1px;
+}
+
+.site-header {
+    text-align: center;
+}
+
+.site-header {
+    padding: 24px 16px;
+}
+
+.logo {
+    height: 32px;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 24px 16px 56px;
+    display: grid;
+    gap: 32px;
+}
+
+/* Decorative inner designs (circles and orange lines) */
+.form-section::before,
+.form-section::after, 
+.form-section .squiggly-top {
+    content: '';
+    position: absolute;
+    pointer-events: none;
+    opacity: 0.6;
+}
+
+/* Right-side concentric circle outline */
+.form-section::before {
+    top: 348px;
+    right: -40px;
+    width: 414px;
+    height: 200px;
+    background: url('./assets/images/pattern-circle.svg') no-repeat center/contain;
+    filter: brightness(1.1) saturate(0.8);
+}
+
+/* Bottom-left orange swooshes */
+.form-section::after {
+    left: -160px;
+    bottom: -60px;
+    width: 560px;
+    height: 360px;
+    background: url('./assets/images/pattern-squiggly-line-bottom-desktop.svg') no-repeat center/contain;
+}
+
+.form-section .squiggly-top {
+    top: -95px;
+    right: -235px;
+    width: 360px;
+    height: 200px;
+    background: url('./assets/images/pattern-squiggly-line-top.svg') no-repeat center/contain;
+}
+
+/* Form */
+.form-section {
+    background: rgba(255, 255, 255, 0.04) url('./assets/images/pattern-lines.svg') no-repeat top right;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    box-shadow: var(--shadow-1);
+    position: relative;
+}
+
+.form-copy h1 {
+    margin: 0 0 12px;
+    font-size: 56px;
+    line-height: 1.1;
+    text-align: center;
+}
+
+.subtitle {
+    color: var(--neutral-300);
+    margin: 0 0 28px;
+    text-align: center;
+}
+
+/* Accent gradient text (for first name) */
+.accent {
+    background: linear-gradient(90deg, var(--orange-500), var(--neutral-0));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+form {
+    display: grid;
+    gap: 16px;
+    justify-items: center;
+}
+
+/* Center primary action to match desktop mock */
+form>.btn-primary {
+    justify-self: center;
+    width: 100%;
+    max-width: 560px;
+    padding: 14px 24px;
+}
+
+.field {
+    display: grid;
+    gap: 8px;
+    width: 100%;
+    max-width: 560px;
+}
+
+/* Accent color variant for fields */
+.field.color label {
+    color: var(--neutral-300);
+}
+
+.field.color input[type="text"],
+.field.color input[type="email"] {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.25);
+}
+
+.field.color input:focus {
+    border-color: rgba(255, 255, 255, 0.55);
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.20);
+}
+
+label {
+    font-weight: 700;
+    font-size: 20px;
+    color: var(--neutral-300);
+}
+
+input[type="text"],
+input[type="email"] {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--neutral-0);
+    border-radius: var(--radius-md);
+    padding: 14px 12px;
+    outline: none;
+}
+
+input::placeholder {
+    color: var(--neutral-500);
+}
+
+input:focus {
+    border-color: var(--orange-500);
+    box-shadow: 0 0 0 3px rgba(255, 129, 119, 0.35);
+}
+
+.with-prefix .prefix-wrapper {
+    position: relative;
+}
+
+.with-prefix .prefix {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--neutral-500);
+}
+
+.with-prefix input {
+    padding-left: 28px;
+}
+
+.error {
+    color: var(--orange-500);
+    min-height: 1em;
+    margin: 0;
+    font-size: 13px;
+}
+
+.field-group {
+    border: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 8px;
+    width: 100%;
+    max-width: 560px;
+    justify-self: center;
+}
+
+.group-legend {
+    font-weight: 700;
+    color: var(--neutral-300);
+    margin-bottom: 4px;
+}
+
+.upload {
+    border: 2px dashed rgba(255, 255, 255, 0.2);
+    border-radius: var(--radius-md);
+    padding: 24px;
+    display: grid;
+    place-items: center;
+    gap: 6px;
+    cursor: pointer;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.04);
+    width: 100%;
+    max-width: 560px;
+}
+
+.upload:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(255, 129, 119, 0.35);
+}
+
+/* Hover state for upload (matches mock with brighter border/bg) */
+.upload:hover {
+    border-color: rgba(255, 255, 255, 0.35);
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.upload-title {
+    margin: 0;
+    font-weight: 700;
+    color: var(--neutral-300);
+}
+
+/* In-zone thumbnail preview */
+.upload-preview[hidden] {
+    display: none;
+}
+
+.upload-preview {
+    display: grid;
+    place-items: center;
+}
+
+.upload-preview img {
+    width: 56px;
+    height: 56px;
+    border-radius: var(--radius-sm);
+    object-fit: cover;
+    border: 2px solid rgba(255, 255, 255, 0.35);
+}
+
+.upload-actions {
+    margin-top: 8px;
+    display: inline-flex;
+    gap: 8px;
+}
+
+.btn-compact {
+    padding: 6px 10px;
+    font-size: 12px;
+}
+
+/* Error state styles to match design */
+.upload.is-error {
+    border-color: rgba(255, 129, 119, 0.8);
+}
+
+.error {
+    color: var(--orange-500);
+}
+
+.upload-help {
+    margin: 0;
+    color: var(--neutral-500);
+    font-size: 13px;
+    width: 100%;
+    max-width: 560px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* upload helpline removed */
+
+.file-input {
+    display: none;
+}
+
+.avatar-preview {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.avatar-preview img {
+    width: 56px;
+    height: 56px;
+    border-radius: var(--radius-sm);
+    object-fit: cover;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+.btn {
+    border: none;
+    border-radius: var(--radius-md);
+    padding: 12px 16px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.btn-primary {
+    background: var(--orange-500);
+    color: var(--neutral-0);
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+    background: var(--orange-700);
+}
+
+.btn-secondary {
+    background: transparent;
+    color: var(--neutral-300);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.btn-secondary:hover,
+.btn-secondary:focus {
+    border-color: var(--neutral-0);
+    color: var(--neutral-0);
+}
+
+/* Ticket */
+.ticket-section {
+    display: grid;
+    gap: 16px;
+    justify-items: center;
+}
+
+/* Extra decorative spacing/layout for full success view on ticket.html */
+.ticket-section.decor {
+    padding-top: 40px;
+    padding-bottom: 40px;
+    position: relative;
+    background:
+        url('./assets/images/pattern-lines.svg') repeat-x top center;
+    background-color: transparent;
+}
+
+.ticket-section.decor .ticket {
+    margin-top: 16px;
+}
+
+.ticket-section.decor .success-brand {
+    margin-bottom: 6px;
+}
+
+.ticket-section.decor #ticket-heading {
+    margin-bottom: 10px;
+}
+
+/* Decorative inner designs on the ticket page */
+.ticket-section.decor::before,
+.ticket-section.decor::after, 
+.ticket-section.decor .squiggly-top {
+    content: '';
+    position: absolute;
+    pointer-events: none;
+    opacity: 0.6;
+}
+
+
+/* Right-side concentric circle outline */
+.ticket-section.decor::before {
+    top: 202px;
+    right: 60px;
+    width: 240px;
+    height: 300px;
+    background: url('./assets/images/pattern-circle.svg') no-repeat center/contain;
+    filter: brightness(1.1) saturate(0.8);
+}
+
+/* Bottom-left orange swooshes */
+.ticket-section.decor::after {
+    left: -35px;
+    bottom: -134px;
+    width: 544px;
+    height: 364px;
+    background: url('./assets/images/pattern-squiggly-line-bottom-desktop.svg') no-repeat center/contain;
+}
+
+.ticket-section .squiggly-top {
+    top: -75px;
+    right: -235px;
+    width: 360px;
+    height: 200px;
+    background: url('./assets/images/pattern-squiggly-line-top.svg') no-repeat center/contain;
+}
+
+.ticket-copy h2 {
+    margin: 0;
+    font-size: 28px;
+    text-align: center;
+}
+
+.ticket-copy p {
+    text-align: center;
+    color: var(--neutral-300);
+}
+
+.ticket-copy a {
+    color: var(--orange-500);
+    text-decoration: none;
+}
+
+.success-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.success-brand-mark {
+    width: 18px;
+    height: 18px;
+}
+
+.success-brand-text {
+    color: var(--neutral-300);
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+
+.ticket-copy a:hover,
+.ticket-copy a:focus {
+    text-decoration: underline;
+}
+
+.ticket {
+    position: relative;
+    margin: 0;
+    width: 600px;
+}
+
+.ticket-img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.ticket-overlay {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: 1fr 160px;
+    border-radius: var(--radius-lg);
+    pointer-events: none;
+    /* overlay content shouldn't block image if needed */
+}
+
+/* central top/bottom notches */
+/* Remove extra notches; pattern-ticket.svg includes them */
+.ticket::before,
+.ticket::after {
+    content: none;
+}
+
+.ticket::before {
+    top: -12px;
+}
+
+.ticket::after {
+    bottom: -12px;
+}
+
+.ticket-left {
+    position: relative;
+    /* ensure content sits above bg */
+    z-index: 1;
+    padding: 24px 24px 20px 24px;
+    display: grid;
+    gap: 16px;
+    pointer-events: auto;
+}
+
+.ticket-logo {
+    width: 32px;
+    height: 32px;
+}
+
+.ticket-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.ticket-brand-text {
+    display: grid;
+    gap: 4px;
+}
+
+.ticket-user {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.ticket-avatar {
+    width: 64px;
+    height: 64px;
+    border-radius: var(--radius-sm);
+    object-fit: cover;
+}
+
+.ticket-user-name {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.ticket-user-handle {
+    margin: 0;
+    color: var(--neutral-500);
+}
+
+.ticket-user-handle {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.ticket-github-icon {
+    width: 16px;
+    height: 16px;
+    opacity: 0.9;
+}
+
+.ticket-right {
+    position: relative;
+    /* ensure content sits above bg */
+    z-index: 1;
+    padding: 20px 20px 20px 24px;
+    display: grid;
+    align-content: center;
+    justify-items: end;
+    background: transparent;
+    border-left: none;
+    margin: 12px 0;
+    pointer-events: auto;
+}
+
+
+.ticket-number {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    color: rgba(255, 255, 255, 0.6);
+    letter-spacing: 1px;
+    font-weight: 700;
+    font-size: 14px;
+}
+
+.ticket-title {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 800;
+}
+
+.ticket-meta {
+    margin: 4px 0 0;
+    color: var(--neutral-300);
+    font-size: 12px;
+    letter-spacing: 0.3px;
+}
+
+.ticket-bg {
+    position: absolute;
+    inset: 0;
+    /* cover entire ticket */
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.15;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Success view: hide form, show centered ticket */
+.container.success .form-section {
+    display: none;
+}
+
+.container.success .ticket-section {
+    display: grid;
+}
+
+/* Success view: hide form, center ticket */
+.container.success .form-section {
+    display: none;
+}
+
+.container.success .ticket-section {
+    display: grid;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .container {
+        max-width: 720px;
+    }
+
+    .ticket {
+        grid-template-columns: 1fr;
+    }
+
+    .ticket-right {
+        justify-items: start;
+    }
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+    .container {
+        padding: 20px 12px 40px;
+    }
+
+    .form-copy h1 {
+        font-size: 26px;
+        text-align: center;
+    }
+
+    .subtitle {
+        text-align: center;
+    }
+
+    .ticket-copy h2 {
+        font-size: 24px;
+    }
+
+    .ticket {
+        grid-template-columns: 1fr 140px;
+    }
+
+    .ticket-right {
+        margin: 8px 0;
+    }
+
+    .ticket-user-name {
+        font-size: 16px;
+    }
+
+    .ticket-avatar {
+        width: 56px;
+        height: 56px;
+    }
+}
+
+@media (max-width: 600px) {
+    body {
+        background:
+            url('./assets/images/pattern-lines.svg') repeat-x top center,
+            var(--neutral-900) url('./assets/images/background-mobile.png') no-repeat top center/cover;
+    }
+
+    /* Adjust decorative elements for small screens */
+    .form-section::before {
+        top: 220px;
+        right: -160px;
+        width: 320px;
+        height: 320px;
+    }
+
+    .form-section::after {
+        left: -200px;
+        bottom: -40px;
+        width: 520px;
+        height: 280px;
+        background-image: url('./assets/images/pattern-squiggly-line-bottom-mobile-tablet.svg');
+    }
+
+    .form-copy h1 {
+        font-size: 24px;
+    }
+
+    /* Mobile ticket layout */
+    .ticket {
+        grid-template-columns: 1fr;
+    }
+
+    .ticket::before,
+    .ticket::after {
+        width: 18px;
+        height: 18px;
+        top: -9px;
+        bottom: -9px;
+    }
+
+    .ticket-right {
+        border-left: none;
+        justify-items: start;
+        background-position: top right;
+    }
+
+    .ticket-title {
+        font-size: 18px;
+    }
+
+    .ticket-meta {
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 400px) {
+    .ticket {
+        border-radius: 12px;
+    }
+
+    .ticket-copy h2 {
+        font-size: 22px;
+    }
+
+    .success-brand-text {
+        font-size: 14px;
+    }
+
+    .btn {
+        width: 100%;
+    }
+}
