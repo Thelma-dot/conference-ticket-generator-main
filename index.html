@@ -23,12 +23,12 @@
   <main class="container">
     <!-- Form starts -->
     <section class="form-section" aria-labelledby="form-heading">
-<div class="squiggly-top"></div>
-<div class="additional-circle"></div>
-    <div class="form-copy">
-      
-        <h1 id="form-heading">Your Journey to Coding Conf<br>2025 Starts Here!</h1>
-        <p class="subtitle">Secure your spot at next year's biggest coding conference.</p>
+      <div class="squiggly-top"></div>
+      <div class="additional-circle"></div>
+      <div class="form-copy">
+
+        <h1 id="form-heading">Your Journey to Coding<br class="mobile-only"> Conf 2025 Starts Here!</h1>
+        <p class="subtitle">Secure your spot at next year's<br class="mobile-only"> biggest coding conference.</p>
       </div>
 
       <form id="ticket-form" novalidate aria-describedby="form-hint form-errors" autocomplete="on">
@@ -40,7 +40,8 @@
           <legend class="group-legend">Upload Avatar</legend>
           <div class="upload" id="avatar-drop" tabindex="0" role="button" aria-controls="avatar"
             aria-describedby="avatar-help">
-            <div class="icon-container"> <img src="./assets/images/icon-upload.svg" alt="" aria-hidden="true" class="upload-icon"></div>
+            <div class="icon-container"> <img src="./assets/images/icon-upload.svg" alt="" aria-hidden="true"
+                class="upload-icon"></div>
             <p class="upload-title">Drag and drop or click to upload</p>
             <div class="upload-preview" id="avatar-preview" hidden>
               <img id="avatar-img" alt="Selected avatar preview">
@@ -52,7 +53,8 @@
             <input type="file" id="avatar" name="avatar" accept="image/png, image/jpeg" class="file-input"
               aria-label="Avatar file input">
           </div>
-          <p id="avatar-help" class="upload-help"> <img src="assets/images/icon-info.svg" alt="info" class="info-icon" /> Upload your photo (JPG or PNG, max size: 500KB).</p>
+          <p id="avatar-help" class="upload-help"> <img src="assets/images/icon-info.svg" alt="info"
+              class="info-icon" /> Upload your photo (JPG or PNG, max size: 500KB).</p>
           <p class="error" id="avatar-error" role="alert"></p>
         </fieldset>
 

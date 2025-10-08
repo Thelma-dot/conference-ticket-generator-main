@@ -84,6 +84,17 @@ body {
     margin: -1px;
 }
 
+/* Mobile-only line breaks */
+.mobile-only {
+    display: none;
+}
+
+@media (max-width: 375px) {
+    .mobile-only {
+        display: inline;
+    }
+}
+
 
 
 .site-header {
@@ -96,7 +107,7 @@ body {
     height: 28px;
 }
 
-/* Base container styles */
+/* Base container styles - Following style guide 1440px desktop */
 .container {
     max-width: 1440px;
     width: 100%;
@@ -104,7 +115,6 @@ body {
     padding: 24px 16px 56px;
     display: grid;
     gap: 20px;
-
 }
 
 /* Responsive adjustments */
@@ -114,7 +124,7 @@ body {
     }
 }
 
-/* Mobile: 375px */
+/* Mobile: 375px - Following style guide */
 @media (max-width: 375px) {
     body {
         background:
@@ -125,6 +135,7 @@ body {
     .container {
         padding: 16px 16px 32px;
         gap: 24px;
+        max-width: 375px;
     }
 
     .site-header {
@@ -141,11 +152,13 @@ body {
         font-size: 24px;
         text-align: left;
         line-height: 1.2;
+        font-weight: 700;
     }
 
     .subtitle {
         text-align: left;
         font-size: 16px;
+        color: var(--neutral-500);
     }
 
     form {
@@ -153,12 +166,18 @@ body {
         align-items: stretch;
     }
 
-    /* Adjust form width for mobile */
+    /* Adjust form width for mobile - following 375px design */
     .field,
     .field-group,
     .upload,
     form>.btn-primary {
         max-width: 100%;
+    }
+
+    /* Label font size as per style guide */
+    label {
+        font-size: 20px;
+        font-weight: 700;
     }
 
     /* Adjust ticket size for mobile */
@@ -181,20 +200,34 @@ body {
         font-size: 14px;
     }
 
-    /* Adjust decorative elements for mobile */
+    /* Adjust decorative elements for mobile - same position, smaller size */
     .form-section::before {
-        top: 220px;
-        right: -160px;
-        width: 320px;
-        height: 320px;
+        top: 300px;
+        right: 240px;
+        width: 250px;
+        height: 120px;
     }
 
     .form-section::after {
-        left: -200px;
-        bottom: -40px;
-        width: 520px;
-        height: 280px;
+        left: -100px;
+        bottom: -50px;
+        width: 550px;
+        height: 300px;
         background-image: url('./assets/images/pattern-squiggly-line-bottom-mobile-tablet.svg');
+    }
+
+    .form-section .squiggly-top {
+        top: -100px;
+        right: 20px;
+        width: 250px;
+        height: 160px;
+    }
+
+    .form-section .additional-circle {
+        top: -170px;
+        left: -150px;
+        width: 250px;
+        height: 120px;
     }
 }
 
