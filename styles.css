@@ -997,6 +997,11 @@ input:focus {
 
 /* Mobile-first responsive rules to preserve desktop layout on mobile */
 @media (max-width: 48em) {
+    body {
+        background:
+            url('./assets/images/pattern-lines.svg') repeat-x top center,
+            var(--neutral-900) url('./assets/images/background-tablet.png') no-repeat top center/cover;
+    }
 
     /* Preserve desktop layout on mobile - no repositioning */
     .form-section::before,
