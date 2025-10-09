@@ -73,15 +73,15 @@ body {
 }
 
 .visually-hidden {
-    position: absolute !important;
-    height: 1px;
-    width: 1px;
+    position: absolute;
+    height: 0.0625rem;
+    width: 0.0625rem;
     overflow: hidden;
-    clip: rect(1px, 1px, 1px, 1px);
+    clip: rect(0.0625rem, 0.0625rem, 0.0625rem, 0.0625rem);
     white-space: nowrap;
     border: 0;
     padding: 0;
-    margin: -1px;
+    margin: -0.0625rem;
 }
 
 /* Mobile-only line breaks */
@@ -89,9 +89,15 @@ body {
     display: none;
 }
 
-@media (max-width: 375px) {
+@media (max-width: 768px) {
     .mobile-only {
         display: inline;
+    }
+
+    /* Ensure proper line breaks for mobile heading */
+    .form-copy h1 {
+        white-space: normal;
+        overflow-wrap: break-word;
     }
 }
 
@@ -118,14 +124,14 @@ body {
 }
 
 /* Responsive adjustments */
-@media (max-width: 1440px) {
+@media (max-width: 90em) {
     .container {
         padding: 24px 32px 56px;
     }
 }
 
 /* Mobile: 375px - Following style guide */
-@media (max-width: 375px) {
+@media (max-width: 23.4375em) {
     body {
         background:
             url('./assets/images/pattern-lines.svg') repeat-x top center,
@@ -133,8 +139,8 @@ body {
     }
 
     .container {
-        padding: 16px 16px 32px;
-        gap: 24px;
+        padding: 12px 12px 24px;
+        gap: 16px;
         max-width: 375px;
     }
 
@@ -149,36 +155,38 @@ body {
     }
 
     .form-copy h1 {
-        font-size: 18px;
+        font-size: 10px;
         text-align: left;
-        line-height: 1.2;
+        line-height: 1.1;
         font-weight: 700;
+        word-wrap: break-word;
+        max-width: 100%;
     }
 
     .subtitle {
         text-align: left;
-        font-size: 14px;
+        font-size: 8px;
         color: var(--neutral-500);
     }
 
     form {
-        gap: 16px;
+        gap: 8px;
         align-items: stretch;
     }
 
     /* Upload area more compact on mobile */
     .upload {
-        padding: 16px;
-        gap: 4px;
+        padding: 8px;
+        gap: 2px;
     }
 
     /* Field spacing more compact on mobile */
     .field {
-        gap: 6px;
+        gap: 2px;
     }
 
     .field-group {
-        gap: 6px;
+        gap: 2px;
     }
 
     /* Adjust form width for mobile - following 375px design */
@@ -191,76 +199,133 @@ body {
 
     /* Label font size - smaller for mobile */
     label {
-        font-size: 16px;
+        font-size: 8px;
         font-weight: 700;
     }
 
     /* Upload title smaller on mobile */
     .upload-title {
-        font-size: 14px;
+        font-size: 8px;
     }
 
     /* Upload help text smaller on mobile */
     .upload-help {
-        font-size: 11px;
+        font-size: 6px;
     }
 
     /* Button text smaller on mobile */
     .btn {
-        font-size: 14px;
-        padding: 12px 24px;
+        font-size: 8px;
+        padding: 8px 16px;
     }
 
     /* Input text smaller on mobile */
     input[type="text"],
     input[type="email"] {
-        font-size: 14px;
-        padding: 12px 10px;
+        font-size: 8px;
+        padding: 8px 6px;
     }
 
     /* Error text smaller on mobile */
     .error {
-        font-size: 12px;
+        font-size: 6px;
     }
 
     /* Icons smaller on mobile */
     .upload-icon {
+        width: 12px;
+        height: 12px;
+    }
+
+    .info-icon {
+        width: 8px;
+        height: 8px;
+    }
+
+    .icon-container {
         width: 20px;
         height: 20px;
     }
 
-    .info-icon {
-        width: 14px;
-        height: 14px;
-    }
-
-    .icon-container {
-        width: 32px;
-        height: 32px;
-    }
-
     .logo {
-        height: 24px;
+        height: 16px;
+    }
+
+    /* Ticket page mobile-friendly */
+    .ticket-section.decor {
+        padding-top: 8px;
+        padding-bottom: 8px;
+    }
+
+    .ticket-copy h2 {
+        font-size: 12px;
+        line-height: 1.2;
+        margin-bottom: 8px;
+    }
+
+    .ticket-copy p {
+        font-size: 8px;
+        line-height: 1.3;
+    }
+
+    .ticket-copy .accent {
+        color: var(--orange-500);
     }
 
     /* Adjust ticket size for mobile */
     .ticket {
         width: 100%;
-        grid-template-columns: 1fr;
+        max-width: 300px;
+        margin: 0 auto;
+    }
+
+    .ticket-left {
+        padding: 12px 12px 8px 12px;
     }
 
     .ticket-right {
+        padding: 8px 8px 8px 12px;
         border-left: none;
         justify-items: start;
         background-position: top right;
     }
 
     .ticket-title {
-        font-size: 18px;
+        font-size: 10px;
+        font-weight: 800;
     }
 
     .ticket-meta {
-        font-size: 14px;
+        font-size: 6px;
+        margin: 2px 0 0;
+    }
+
+    .ticket-user-name {
+        font-size: 8px;
+        font-weight: 700;
+    }
+
+    .ticket-user-handle {
+        font-size: 6px;
+    }
+
+    .ticket-avatar {
+        width: 24px;
+        height: 24px;
+    }
+
+    .ticket-logo {
+        width: 16px;
+        height: 16px;
+    }
+
+    .ticket-github-icon {
+        width: 8px;
+        height: 8px;
+    }
+
+    .ticket-number {
+        font-size: 6px;
     }
 
     /* Adjust decorative elements for mobile - same position, smaller size */
@@ -920,17 +985,8 @@ input:focus {
     display: grid;
 }
 
-/* Success view: hide form, center ticket */
-.container.success .form-section {
-    display: none;
-}
-
-.container.success .ticket-section {
-    display: grid;
-}
-
 /* Mobile-first responsive rules to preserve desktop layout on mobile */
-@media (max-width: 768px) {
+@media (max-width: 48em) {
 
     /* Preserve desktop layout on mobile - no repositioning */
     .form-section::before,
@@ -1058,7 +1114,7 @@ input:focus {
     }
 }
 
-@media (max-width: 480px) {
+@media (max-width: 30em) {
 
     /* Mobile-friendly decorative elements - same position, smaller size */
     .form-section::before {
@@ -1162,7 +1218,7 @@ input:focus {
     }
 }
 
-@media (max-width: 375px) {
+@media (max-width: 23.4375em) {
 
     /* Mobile-friendly decorative elements - same position, smaller size */
     .form-section::before {
