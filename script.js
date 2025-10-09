@@ -15,8 +15,6 @@ const emailError = document.getElementById('email-error');
 
 const githubInput = document.getElementById('github');
 const githubError = document.getElementById('github-error');
-
-const container = document.querySelector('.container');
 const ticketFirstName = document.getElementById('ticket-first-name');
 const ticketLastName = document.getElementById('ticket-last-name');
 const ticketEmail = document.getElementById('ticket-email');
@@ -134,7 +132,7 @@ form.addEventListener('submit', e => {
 
   // Avatar validation
   const file = avatarInput.files?.[0];
-  let err = validateAvatar(file);
+  const err = validateAvatar(file);
   if (err) { setError(avatarError, err); hasError = true; }
   else clearError(avatarError);
 
