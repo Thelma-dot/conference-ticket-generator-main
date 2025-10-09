@@ -768,6 +768,7 @@ input:focus {
     background: url('./assets/images/pattern-circle.svg') no-repeat center/contain;
     filter: brightness(1.1) saturate(0.8);
 }
+
 .ticket-section .additional-circle {
     top: -170px;
     left: -150px;
@@ -788,10 +789,10 @@ input:focus {
 }
 
 .ticket-section .squiggly-top {
-    top: -75px;
-    right: -235px;
-    width: 360px;
-    height: 200px;
+    top: -100px;
+    right: 20px;
+    width: 400px;
+    height: 250px;
     background: url('./assets/images/pattern-squiggly-line-top.svg') no-repeat center/contain;
 }
 
