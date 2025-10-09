@@ -89,9 +89,11 @@ body {
     display: none;
 }
 
+
+
 @media (max-width: 768px) {
     .mobile-only {
-        display: inline;
+        display: block;
     }
 
     /* Ensure proper line breaks for mobile heading */
@@ -372,7 +374,7 @@ body {
 
 /* Right-side concentric circle outline */
 .form-section::before {
-    top: 250px;
+    top: 300px;
     right: 240px;
     width: 390px;
     height: 180px;
@@ -648,7 +650,7 @@ input:focus {
 }
 
 .upload-help {
-    margin: 0;
+    margin: 3;
     color: var(--neutral-500);
     font-size: 13px;
     width: 100%;
