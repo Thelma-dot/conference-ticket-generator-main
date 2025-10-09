@@ -750,7 +750,8 @@ input:focus {
 /* Decorative inner designs on the ticket page */
 .ticket-section.decor::before,
 .ticket-section.decor::after,
-.ticket-section.decor .squiggly-top {
+.ticket-section.decor .squiggly-top,
+.ticket-section.decor .additional-circle {
     content: '';
     position: absolute;
     pointer-events: none;
@@ -766,6 +767,15 @@ input:focus {
     height: 300px;
     background: url('./assets/images/pattern-circle.svg') no-repeat center/contain;
     filter: brightness(1.1) saturate(0.8);
+}
+.ticket-section .additional-circle {
+    top: -170px;
+    left: -150px;
+    width: 390px;
+    height: 180px;
+    background: url('./assets/images/pattern-circle.svg') no-repeat center/contain;
+    filter: brightness(1.1) saturate(0.8);
+    transform: rotate(45deg);
 }
 
 /* Bottom-left orange swooshes */
@@ -1111,6 +1121,13 @@ input:focus {
         width: 300px;
         height: 160px;
     }
+
+    .ticket-section .additional-circle {
+        top: -150px;
+        left: -120px;
+        width: 320px;
+        height: 160px;
+    }
 }
 
 @media (max-width: 30em) {
@@ -1215,6 +1232,13 @@ input:focus {
         width: 240px;
         height: 130px;
     }
+
+    .ticket-section .additional-circle {
+        top: -140px;
+        left: -110px;
+        width: 260px;
+        height: 130px;
+    }
 }
 
 @media (max-width: 23.4375em) {
@@ -1317,6 +1341,13 @@ input:focus {
         top: -40px;
         right: -110px;
         width: 200px;
+        height: 110px;
+    }
+
+    .ticket-section .additional-circle {
+        top: -130px;
+        left: -100px;
+        width: 220px;
         height: 110px;
     }
 }
