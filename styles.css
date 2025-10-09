@@ -1333,11 +1333,11 @@ input:focus {
     }
 
     .ticket-left {
-        padding: 14px 14px 10px 14px;
+        padding: 16px 16px 12px 16px;
     }
 
     .ticket-right {
-        padding: 10px 10px 10px 14px;
+        padding: 12px 12px 12px 16px;
 
     }
 
