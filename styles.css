@@ -724,19 +724,19 @@ input:focus {
 /* Ticket */
 .ticket-section {
     display: grid;
-    gap: 16px;
+    gap: 12px;
     justify-items: center;
 }
 
 /* Extra decorative spacing/layout for full success view on ticket.html */
 .ticket-section.decor {
-    padding-top: 40px;
-    padding-bottom: 40px;
+    padding-top: 24px;
+    padding-bottom: 24px;
     position: relative;
 }
 
 .ticket-section.decor .ticket {
-    margin-top: 16px;
+    margin-top: 8px;
 }
 
 .ticket-section.decor .success-brand {
