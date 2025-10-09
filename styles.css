@@ -958,7 +958,7 @@ input:focus {
     writing-mode: vertical-rl;
     transform: rotate(180deg);
     color: rgba(255, 255, 255, 0.6);
-    letter-spacing: 1px;
+    letter-spacing: 5px;
     font-weight: 700;
     font-size: 14px;
 }
@@ -1076,7 +1076,7 @@ input:focus {
     }
 
     .ticket-overlay {
-        grid-template-columns: 1fr;
+        grid-template-columns: 1fr 160px;
         grid-template-rows: auto auto;
     }
 
@@ -1085,7 +1085,14 @@ input:focus {
     }
 
     .ticket-right {
-        padding: 12px 16px 16px 20px;
+         padding: 20px 20px 20px 24px;
+        display: grid;
+        align-content: center;
+        justify-items: end; /* Keep alignment consistent */
+        background: transparent;
+        border-left: none;
+        margin: 12px 0;
+
     }
 
     .ticket-title {
@@ -1110,7 +1117,14 @@ input:focus {
     }
 
     .ticket-number {
-        font-size: 12px;
+        writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    color: rgba(255, 255, 255, 0.6);
+    letter-spacing: 5px;
+    font-weight: 700;
+    font-size: 14px;
+     position: relative;
+        right: 0;
     }
 
     /* Maintain decorative element positions for ticket page */
@@ -1194,7 +1208,7 @@ input:focus {
     }
 
     .ticket-overlay {
-        grid-template-columns: 1fr;
+        grid-template-columns: 1fr 120px;
         grid-template-rows: auto auto;
     }
 
@@ -1203,7 +1217,7 @@ input:focus {
     }
 
     .ticket-right {
-        padding: 12px 12px 12px 16px;
+        padding: 16px 16px 16px 20px;
     }
 
     .ticket-title {
@@ -1228,7 +1242,8 @@ input:focus {
     }
 
     .ticket-number {
-        font-size: 11px;
+        font-size: 12px;
+        letter-spacing: 4px;
     }
 
     /* Scale decorative elements for smaller screens */
@@ -1312,7 +1327,7 @@ input:focus {
     }
 
     .ticket-overlay {
-        grid-template-columns: 1fr;
+        grid-template-columns: 1fr 100px;
         grid-template-rows: auto auto;
     }
 
@@ -1321,7 +1336,7 @@ input:focus {
     }
 
     .ticket-right {
-        padding: 10px 10px 10px 14px;
+        padding: 14px 14px 14px 16px;
     }
 
     .ticket-title {
@@ -1346,7 +1361,8 @@ input:focus {
     }
 
     .ticket-number {
-        font-size: 10px;
+        font-size: 11px;
+        letter-spacing: 3px;
     }
 
     /* Further scale decorative elements for very small screens */
