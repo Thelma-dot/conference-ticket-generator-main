@@ -883,14 +883,14 @@ input:focus {
 .ticket-brand {
     display: flex;
     flex-direction: column;
-    align-items: center;
+    align-items: start;
     gap: 8px;
 }
 
 .ticket-brand-text {
     display: grid;
     gap: 4px;
-    text-align: center;
+    text-align: start;
 }
 
 .ticket-user {
