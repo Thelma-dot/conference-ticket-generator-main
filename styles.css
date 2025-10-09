@@ -876,19 +876,21 @@ input:focus {
 }
 
 .ticket-logo {
-    width: 32px;
-    height: 32px;
+    width: 160px;
+    height: auto;
 }
 
 .ticket-brand {
     display: flex;
+    flex-direction: column;
     align-items: center;
-    gap: 12px;
+    gap: 8px;
 }
 
 .ticket-brand-text {
     display: grid;
     gap: 4px;
+    text-align: center;
 }
 
 .ticket-user {
