@@ -733,9 +733,6 @@ input:focus {
     padding-top: 40px;
     padding-bottom: 40px;
     position: relative;
-    background:
-        url('./assets/images/pattern-lines.svg') repeat-x top center;
-    background-color: transparent;
 }
 
 .ticket-section.decor .ticket {
