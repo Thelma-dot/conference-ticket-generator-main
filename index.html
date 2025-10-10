@@ -9,7 +9,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png">
 
   <title>Frontend Mentor | Conference ticket generator</title>
-  <link rel="preload" href="./assets/fonts/static/Inconsolata-Regular.ttf" as="font" type="font/ttf" crossorigin>
+
   <link rel="preload" href="./assets/fonts/static/Inconsolata-Medium.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="./assets/fonts/static/Inconsolata-Bold.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="./styles.css">
@@ -26,14 +26,14 @@
       <div class="squiggly-top"></div>
       <div class="additional-circle"></div>
       <div class="form-copy">
-       <h1 id="form-heading">Your Journey to Coding <br> Conf 2025 Starts Here!</h1>
-        
+        <h1 id="form-heading">Your Journey to Coding <br> Conf 2025 Starts Here!</h1>
+
         <p class="subtitle">Secure your spot at next year's<br class="mobile-only"> biggest coding conference.</p>
       </div>
 
       <form id="ticket-form" novalidate aria-describedby="form-hint form-errors" autocomplete="on">
-        <p id="form-hint" class="visually-hidden">All fields are required. Avatar must be JPG or PNG no larger than 500
-          kilobytes.</p>
+        <p id="form-hint" class="visually-hidden">All fields are required. Avatar must be JPG or PNG no larger than 25
+          megabytes.</p>
         <div id="form-errors" class="visually-hidden" aria-live="assertive" aria-atomic="true"></div>
 
         <fieldset class="field-group">
@@ -54,7 +54,7 @@
               aria-label="Avatar file input">
           </div>
           <p id="avatar-help" class="upload-help"> <img src="assets/images/icon-info.svg" alt="info"
-              class="info-icon" /> Upload your photo (JPG or PNG, max size: 500KB).</p>
+              class="info-icon" /> Upload your photo (JPG or PNG, max size: 25MB).</p>
           <p class="error" id="avatar-error" role="alert"></p>
         </fieldset>
 

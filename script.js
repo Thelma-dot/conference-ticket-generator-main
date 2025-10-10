@@ -41,8 +41,8 @@ function validateAvatar(file) {
   if (!file) return 'Please upload an avatar image.';
   const validTypes = ['image/jpeg', 'image/png'];
   if (!validTypes.includes(file.type)) return 'Avatar must be a JPG or PNG image.';
-  const maxBytes = 500 * 1024; // 500KB
-  if (file.size > maxBytes) return 'Avatar must be 500KB or smaller.';
+  const maxBytes = 25 * 1024 * 1024; // 25MB
+  if (file.size > maxBytes) return 'Avatar must be 25MB or smaller.';
   return '';
 }
 
